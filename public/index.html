@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d5bd7"><meta name="description" content="SkyPulse Weather gives you live weather, hourly updates, 7-day forecasts, air quality and sunrise times.">
+<title>SkyPulse Weather — Live Weather & Forecast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><a class="brand" href="/"><span class="brand-mark">✦</span><span>SkyPulse<span class="brand-light"> Weather</span></span></a>
+<nav class="desktop-nav"><a class="active" href="#today">Today</a><a href="#forecast">Forecast</a><a href="#air">Air quality</a><a href="#map">Weather map</a></nav>
+<div class="top-actions"><button class="icon-btn" id="unitToggle" aria-label="Toggle temperature unit">°C</button><button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button></div></header>
+<main>
+<section class="hero" id="today"><div class="hero-sky"><div class="hero-orb"></div><div class="hero-cloud cloud-one"></div><div class="hero-cloud cloud-two"></div><div class="hero-cloud cloud-three"></div></div>
+<div class="hero-content"><div class="hero-topline"><span class="eyebrow"><span class="live-dot"></span> LIVE WEATHER</span><span class="updated" id="updatedAt">Getting latest conditions…</span></div>
+<div class="search-wrap"><span class="search-icon">⌕</span><input id="citySearch" type="search" placeholder="Search city, region or postcode" autocomplete="off"><button id="searchBtn">Search</button><button class="locate-btn" id="locateBtn" title="Use my location">◎</button></div><div id="searchError" class="search-error"></div>
+<div class="hero-weather"><div class="hero-place"><div><div class="location-line"><span class="pin">⌖</span><h1 id="cityName">Hyderabad</h1><span class="country" id="countryName">India</span></div><p id="localDate">Your local weather at a glance</p></div><div class="condition-pill" id="conditionPill">☀️ Clear skies</div></div>
+<div class="temperature-row"><div class="temp-main"><span id="temperature">--</span><sup>°</sup></div><div class="temp-details"><div class="weather-icon" id="weatherIcon">☀️</div><div><strong id="conditionText">Loading weather</strong><span>Feels like <b id="feelsLike">--°</b></span></div></div></div>
+<div class="hero-bottom"><p id="highLow">Today’s high --° <span>·</span> low --°</p><p id="weatherSummary">Weather updates for your location</p></div></div></div>
+<div class="hero-footer"><div class="hero-stat"><span class="stat-icon">💧</span><div><small>Humidity</small><strong id="humidity">--%</strong></div></div><div class="hero-stat"><span class="stat-icon">🌬️</span><div><small>Wind</small><strong id="wind">-- km/h</strong></div></div><div class="hero-stat"><span class="stat-icon">☔</span><div><small>Rain chance</small><strong id="rainChance">--%</strong></div></div><div class="hero-stat"><span class="stat-icon">👁️</span><div><small>Visibility</small><strong id="visibility">-- km</strong></div></div></div>
+</section>
+<section class="section" id="forecast"><div class="section-heading"><div><span class="section-kicker">PLAN YOUR DAY</span><h2>Today’s forecast</h2></div><span class="section-note" id="forecastLocation">Hourly outlook</span></div><div class="hourly-card" id="hourlyList"><div class="loading-line">Loading hourly forecast…</div></div>
+<div class="section-heading forecast-heading"><div><span class="section-kicker">THE WEEK AHEAD</span><h2>3-day forecast</h2></div><span class="section-note">Your week, made clearer</span></div><div class="daily-card" id="dailyList"><div class="loading-line">Loading 3-day forecast…</div></div></section>
+<section class="section details-section"><div class="section-heading"><div><span class="section-kicker">MORE THAN TEMPERATURE</span><h2>Weather details</h2></div></div><div class="detail-grid">
+<article class="detail-card sun-card"><div class="detail-title"><span>☀️</span><div><small>Sun & daylight</small><strong>Daily sunlight</strong></div></div><div class="sun-times"><div><small>Sunrise</small><strong id="sunrise">--:--</strong></div><div><small>Sunset</small><strong id="sunset">--:--</strong></div></div><div class="sun-track"><span></span></div><p id="daylight">Daylight information for your location</p></article>
+<article class="detail-card"><div class="detail-title"><span>🌙</span><div><small>Moon phase</small><strong id="moonPhase">Moon details</strong></div></div><div class="moon-visual">🌔</div><div class="sun-times"><div><small>Moonrise</small><strong id="moonrise">--:--</strong></div><div><small>Moonset</small><strong id="moonset">--:--</strong></div></div></article>
+<article class="detail-card" id="air"><div class="detail-title"><span>🍃</span><div><small>Air quality</small><strong>Breathing conditions</strong></div></div><div class="aqi-score"><strong id="aqiValue">--</strong><span id="aqiLabel">Checking air quality</span></div><div class="aqi-meter"><span id="aqiMeter"></span></div><p id="aqiAdvice">Air quality information will appear here.</p></article>
+<article class="detail-card"><div class="detail-title"><span>🧭</span><div><small>Atmosphere</small><strong>Pressure & UV</strong></div></div><div class="mini-metrics"><div><small>UV index</small><strong id="uvIndex">--</strong></div><div><small>Pressure</small><strong id="pressure">-- mb</strong></div><div><small>Feels like</small><strong id="feelsLike2">--°</strong></div><div><small>Cloud cover</small><strong id="cloudCover">--%</strong></div></div></article>
+</div></section>
+<section class="section map-section" id="map"><div class="section-heading"><div><span class="section-kicker">SEE WEATHER IN MOTION</span><h2>Weather map</h2></div><span class="section-note">Explore conditions around the world</span></div><div class="map-card"><div class="map-copy"><span class="map-symbol">◉</span><div><h3>Explore live weather layers</h3><p>Open the interactive weather map to explore rain, clouds, wind and temperature patterns.</p><a href="https://www.windy.com/" target="_blank" rel="noopener">Explore weather map ↗</a></div></div><div class="map-art"><span class="map-pin">☁</span><span class="map-ring ring-a"></span><span class="map-ring ring-b"></span><span class="map-label">LIVE WEATHER</span></div></div></section>
+<section class="section alert-section" id="alerts"><div class="section-heading"><div><span class="section-kicker">STAY PREPARED</span><h2>Weather alerts</h2></div></div><div class="alert-card" id="alertsList"><span class="alert-icon">🔔</span><div><strong>No active alerts shown</strong><p>Weather alerts will appear here when provided by the data source.</p></div></div></section>
+</main>
+<footer><a class="brand footer-brand" href="/"><span class="brand-mark">✦</span><span>SkyPulse<span class="brand-light"> Weather</span></span></a><p>Clear skies. Clear decisions.</p><div class="footer-links"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div><small>Weather information is provided for general guidance and may not replace official local warnings. Weather data powered by <a href="https://www.weatherapi.com/" title="Weather API" target="_blank" rel="noopener" style="color:#c2d3e9">WeatherAPI.com</a>.</small></footer>
+</div><div class="toast" id="toast"></div><script src="/app.js"></script>
+</body></html>
