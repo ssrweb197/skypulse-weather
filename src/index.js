@@ -16,8 +16,8 @@ export default {
       upstreamUrl.searchParams.set("key", key);
       upstreamUrl.searchParams.set("q", q);
       upstreamUrl.searchParams.set("days", "3");
-      upstreamUrl.searchParams.set("aqi", "no");
-      upstreamUrl.searchParams.set("alerts", "no");
+      upstreamUrl.searchParams.set("aqi", "yes");
+      upstreamUrl.searchParams.set("alerts", "yes");
 
       try {
         const upstream = await fetch(upstreamUrl.toString(), {
