@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="w5HjAY-XM6OBOscIuTVYYGsEb0RHwfJxBSfuDP2bfAc" />
 <meta name="theme-color" content="#0d5bd7">
-<meta name="description" content="Check current weather, hourly conditions, 3-day forecasts, air quality, wind, UV index and sunrise times for cities around the world with SkyPulse Weather.">
+<meta name="description" content="Check live weather, hourly conditions, 3-day forecasts, air quality, wind, UV index and sunrise times for cities around the world with SkyPulse Weather.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://skypulse-weather.ssraoh331.workers.dev/">
 <meta property="og:type" content="website">
@@ -40,7 +40,7 @@
 <main>
 <section class="hero" id="today"><div class="hero-sky"><div class="hero-orb"></div><div class="hero-cloud cloud-one"></div><div class="hero-cloud cloud-two"></div><div class="hero-cloud cloud-three"></div></div>
 <div class="hero-content"><div class="hero-topline"><span class="eyebrow"><span class="live-dot"></span> LIVE WEATHER</span><span class="updated" id="updatedAt">Getting latest conditions…</span></div>
-<div class="search-wrap"><span class="search-icon">⌕</span><input id="citySearch" type="search" placeholder="Search city, region or postcode" aria-label="Search weather by city, region or postcode" autocomplete="off"><button id="searchBtn">Search</button><button class="locate-btn" id="locateBtn" title="Use my location">◎</button></div><div id="searchError" class="search-error"></div>
+<div class="search-wrap"><span class="search-icon">⌕</span><input id="citySearch" type="search" placeholder="Search city, region or postcode" aria-label="Search weather by city, region or postcode" autocomplete="off"><button id="searchBtn">Search</button><button class="locate-btn" id="locateBtn" title="Use my location">◎</button></div><div id="searchError" class="search-error"></div><div id="searchSuggestions" class="search-suggestions" role="listbox" aria-label="City suggestions" hidden></div><div class="favorite-bar"><span>Favourites</span><div id="favoriteCities" class="favorite-cities"><button type="button" data-city="Hyderabad">Hyderabad</button><button type="button" data-city="Mumbai">Mumbai</button><button type="button" data-city="Delhi">Delhi</button></div><button type="button" id="saveFavorite" class="save-favorite" aria-label="Save current city">＋ Save city</button></div>
 <div class="hero-weather"><div class="hero-place"><div><div class="location-line"><span class="pin">⌖</span><h1 id="cityName">Hyderabad</h1><span class="country" id="countryName">India</span></div><p id="localDate">Your local weather at a glance</p></div><div class="condition-pill" id="conditionPill">☀️ Clear skies</div></div>
 <div class="temperature-row"><div class="temp-main"><span id="temperature">--</span><sup>°</sup></div><div class="temp-details"><div class="weather-icon" id="weatherIcon">☀️</div><div><strong id="conditionText">Loading weather</strong><span>Feels like <b id="feelsLike">--°</b></span></div></div></div>
 <div class="hero-bottom"><p id="highLow">Today’s high --° <span>·</span> low --°</p><p id="weatherSummary">Weather updates for your location</p></div></div></div>
