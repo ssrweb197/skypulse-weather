@@ -1,25 +1,31 @@
 # SkyPulse Weather
 
-A responsive English-language weather dashboard powered by WeatherAPI.com and deployed as a Cloudflare Worker with static assets.
+A responsive English-language weather dashboard powered by WeatherAPI.com.
 
 ## Cloudflare Worker deployment
 
-This repository uses `wrangler.jsonc` and `src/index.js` for the Cloudflare Worker entry point. The `public/` directory is served as static assets. The Worker handles `/api/weather` server-side.
+This repository is configured as a Cloudflare Worker with static assets:
 
-1. Connect this GitHub repository to your Cloudflare Worker project, or deploy with Wrangler.
-2. In **Workers & Pages → skypulse-weather → Settings → Variables and Secrets**, add:
-   - Name: `WEATHERAPI_KEY`
-   - Value: your WeatherAPI.com API key
-   - Type: Secret (encrypted)
-3. Redeploy the Worker after adding or changing the secret.
+- Worker entry point: `src/index.js`
+- Static website files: `public/`
+- Worker configuration: `wrangler.jsonc`
+- Weather API endpoint: `/api/weather?q=Hyderabad`
 
-Never put the WeatherAPI key in files under `public/` or in browser JavaScript.
+### Configure the API key
 
-## API
+In **Cloudflare Dashboard → Workers & Pages → skypulse-weather → Settings → Variables and Secrets**, add:
 
-The frontend requests `/api/weather?q=Hyderabad`. The Worker in `src/index.js` calls WeatherAPI.com server-side. It currently requests a 3-day forecast, air-quality data and provider alerts. Availability of optional data depends on the WeatherAPI plan and location.
+- **Variable name:** `WEATHERAPI_KEY`
+- **Value:** your WeatherAPI.com API key
+- **Type:** Secret (encrypted)
 
-`functions/api/weather.js` is retained as a Cloudflare Pages Function fallback if this repository is deployed as a Pages project instead of a Worker. Keep its behavior aligned with the Worker entry point.
+Redeploy the Worker after adding or changing the secret. Never place the API key in browser JavaScript, public files, or Git commits.
+
+## Weather data
+
+The Worker calls WeatherAPI.com server-side and requests a 3-day forecast, air-quality data, and provider alerts. Optional data availability depends on your WeatherAPI plan and the selected location.
+
+The `functions/api/weather.js` file is retained as a Cloudflare Pages Function fallback for a Pages deployment. Its API settings are kept aligned with the Worker implementation.
 
 ## Local development
 
