@@ -3,7 +3,24 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/search") {
-      const key = env.WEATHERAPI_KEY;\n      if (!key) return Response.json({ error: "Weather API is not configured." }, { status: 503 });\n      const q = (url.searchParams.get("q") || "").trim().slice(0, 80);\n      if (q.length < 2) return Response.json([]);\n      try {\n        const searchUrl = new URL("https://api.weatherapi.com/v1/search.json");\n        searchUrl.searchParams.set("key", key);\n        searchUrl.searchParams.set("q", q);\n        const upstream = await fetch(searchUrl.toString(), { headers: { "Accept": "application/json" } });\n        const data = await upstream.json();\n        if (!upstream.ok) return Response.json({ error: data?.error?.message || "City search is unavailable." }, { status: 502 });\n        return Response.json(data, { headers: { "Cache-Control": "public, max-age=3600, s-maxage=3600" } });\n      } catch {\n        return Response.json({ error: "City search is temporarily unavailable." }, { status: 502 });\n      }\n    }\n\n    if (url.pathname === "/api/weather") {
+      const key = env.WEATHERAPI_KEY;
+      if (!key) return Response.json({ error: "Weather API is not configured." }, { status: 503 });
+      const q = (url.searchParams.get("q") || "").trim().slice(0, 80);
+      if (q.length < 2) return Response.json([]);
+      try {
+        const searchUrl = new URL("https://api.weatherapi.com/v1/search.json");
+        searchUrl.searchParams.set("key", key);
+        searchUrl.searchParams.set("q", q);
+        const upstream = await fetch(searchUrl.toString(), { headers: { "Accept": "application/json" } });
+        const data = await upstream.json();
+        if (!upstream.ok) return Response.json({ error: data?.error?.message || "City search is unavailable." }, { status: 502 });
+        return Response.json(data, { headers: { "Cache-Control": "public, max-age=3600, s-maxage=3600" } });
+      } catch {
+        return Response.json({ error: "City search is temporarily unavailable." }, { status: 502 });
+      }
+    }
+
+    if (url.pathname === "/api/weather") {
       const key = env.WEATHERAPI_KEY;
       if (!key) {
         return Response.json(
