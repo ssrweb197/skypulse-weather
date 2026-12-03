@@ -8,7 +8,7 @@ export async function onRequest(context) {
     );
   }
 
-  const incoming = new URL(request.url);
+  const incoming = new URL(request.url);\n  if (incoming.pathname === "/api/search") {\n    const q = (incoming.searchParams.get("q") || "").trim().slice(0, 80);\n    if (q.length < 2) return Response.json([]);\n    try {\n      const searchUrl = new URL("https://api.weatherapi.com/v1/search.json");\n      searchUrl.searchParams.set("key", key);\n      searchUrl.searchParams.set("q", q);\n      const response = await fetch(searchUrl.toString(), { headers: { "Accept": "application/json" } });\n      const result = await response.json();\n      return Response.json(result, { status: response.ok ? 200 : 502, headers: { "Cache-Control": "public, max-age=3600, s-maxage=3600" } });\n    } catch {\n      return Response.json({ error: "City search is temporarily unavailable." }, { status: 502 });\n    }\n  }
   const q = (incoming.searchParams.get("q") || "Hyderabad").trim().slice(0, 120);
   if (!q) {
     return Response.json(
