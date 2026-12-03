@@ -1,29 +1,26 @@
 # SkyPulse Weather
 
-A responsive English-language weather dashboard powered by WeatherAPI.com.
+A responsive English-language weather dashboard powered by WeatherAPI.com and deployed as a Cloudflare Worker with static assets.
 
-## Deploy to Cloudflare Pages
+## Cloudflare Worker deployment
 
-- Framework preset: **None**
-- Build command: leave blank
-- Build output directory: `public`
-- Root directory: leave blank
-- Keep the `functions/` directory at the repository root. Cloudflare Pages uses it for the server-side API route.
+This repository uses `wrangler.jsonc` and `src/index.js` for the Cloudflare Worker entry point. The `public/` directory is served as static assets. The Worker handles `/api/weather` server-side.
 
-After the first deployment, open **Workers & Pages → skypulse-weather → Settings → Variables and Secrets** and add:
+1. Connect this GitHub repository to your Cloudflare Worker project, or deploy with Wrangler.
+2. In **Workers & Pages → skypulse-weather → Settings → Variables and Secrets**, add:
+   - Name: `WEATHERAPI_KEY`
+   - Value: your WeatherAPI.com API key
+   - Type: Secret (encrypted)
+3. Redeploy the Worker after adding or changing the secret.
 
-- Name: `WEATHERAPI_KEY`
-- Value: your WeatherAPI.com key
-- Type: Secret (encrypted)
-
-Redeploy after adding the secret.
+Never put the WeatherAPI key in files under `public/` or in browser JavaScript.
 
 ## API
 
-The frontend requests `/api/weather?q=Hyderabad`. The Pages Function in `functions/api/weather.js` calls WeatherAPI.com server-side, so the key is never sent to the browser.
+The frontend requests `/api/weather?q=Hyderabad`. The Worker in `src/index.js` calls WeatherAPI.com server-side. It currently requests a 3-day forecast, air-quality data and provider alerts. Availability of optional data depends on the WeatherAPI plan and location.
 
-This starter requests a 3-day forecast and does not request paid air-quality or alert data.
+`functions/api/weather.js` is retained as a Cloudflare Pages Function fallback if this repository is deployed as a Pages project instead of a Worker. Keep its behavior aligned with the Worker entry point.
 
-## Local preview
+## Local development
 
-Serve the `public/` directory as static files and use the Cloudflare Pages local development workflow to test Pages Functions.
+Use Wrangler's local development workflow to preview the Worker and static assets. Configure `WEATHERAPI_KEY` as a local secret; do not commit real API keys.
