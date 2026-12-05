@@ -31,6 +31,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=2">
+
+<style>
+.sp-ad-section{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 12px 8px;margin:0 auto;box-sizing:border-box;overflow:hidden}
+.sp-ad-label{font:600 10px/1.2 "DM Sans",sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#8795a9}
+.sp-ad-frame{width:100%;max-width:728px;display:flex;justify-content:center;align-items:center;min-height:90px}
+.sp-ad-unit{display:none;max-width:100%;border:0}
+.sp-ad-desktop{width:728px;height:90px}
+.sp-ad-mobile{width:300px;height:250px}
+@media(min-width:601px){.sp-ad-desktop{display:block}}
+@media(max-width:600px){.sp-ad-frame{min-height:250px}.sp-ad-mobile{display:block}}
+</style>
 </head>
 <body>
 <div class="app-shell">
@@ -46,8 +57,24 @@
 <div class="hero-bottom"><p id="highLow">Today’s high --° <span>·</span> low --°</p><p id="weatherSummary">Weather updates for your location</p></div></div></div>
 <div class="hero-footer"><div class="hero-stat"><span class="stat-icon">💧</span><div><small>Humidity</small><strong id="humidity">--%</strong></div></div><div class="hero-stat"><span class="stat-icon">🌬️</span><div><small>Wind</small><strong id="wind">-- km/h</strong></div></div><div class="hero-stat"><span class="stat-icon">☔</span><div><small>Rain chance</small><strong id="rainChance">--%</strong></div></div><div class="hero-stat"><span class="stat-icon">👁️</span><div><small>Visibility</small><strong id="visibility">-- km</strong></div></div></div>
 </section>
+
+<section class="sp-ad-section sp-ad-hero" aria-label="Advertisement">
+  <div class="sp-ad-label">Advertisement</div>
+  <div class="sp-ad-frame">
+    <iframe class="sp-ad-unit sp-ad-desktop" src="https://inrdeals.com/dynamic/ad-728x90?user=ssr665724719" height="90" width="728" frameborder="0" allowtransparency="true" scrolling="no" title="SkyPulse Weather advertisement"></iframe>
+    <iframe class="sp-ad-unit sp-ad-mobile" src="https://inrdeals.com/dynamic/ad-300x250?user=ssr665724719" height="250" width="300" frameborder="0" allowtransparency="true" scrolling="no" title="SkyPulse Weather advertisement"></iframe>
+  </div>
+</section>
 <section class="section" id="forecast"><div class="section-heading"><div><span class="section-kicker">PLAN YOUR DAY</span><h2>Today’s forecast</h2></div><span class="section-note" id="forecastLocation">Hourly outlook</span></div><div class="hourly-card" id="hourlyList"><div class="loading-line">Loading hourly forecast…</div></div>
 <div class="section-heading forecast-heading"><div><span class="section-kicker">THE WEEK AHEAD</span><h2>3-day forecast</h2></div><span class="section-note">Your week, made clearer</span></div><div class="daily-card" id="dailyList"><div class="loading-line">Loading 3-day forecast…</div></div></section>
+
+<section class="sp-ad-section sp-ad-forecast" aria-label="Advertisement">
+  <div class="sp-ad-label">Advertisement</div>
+  <div class="sp-ad-frame">
+    <iframe class="sp-ad-unit sp-ad-desktop" src="https://inrdeals.com/dynamic/ad-728x90?user=ssr665724719" height="90" width="728" frameborder="0" allowtransparency="true" scrolling="no" title="SkyPulse Weather advertisement"></iframe>
+    <iframe class="sp-ad-unit sp-ad-mobile" src="https://inrdeals.com/dynamic/ad-300x250?user=ssr665724719" height="250" width="300" frameborder="0" allowtransparency="true" scrolling="no" title="SkyPulse Weather advertisement"></iframe>
+  </div>
+</section>
 <section class="section details-section"><div class="section-heading"><div><span class="section-kicker">MORE THAN TEMPERATURE</span><h2>Weather details</h2></div></div><div class="detail-grid">
 <article class="detail-card sun-card"><div class="detail-title"><span>☀️</span><div><small>Sun & daylight</small><strong>Daily sunlight</strong></div></div><div class="sun-times"><div><small>Sunrise</small><strong id="sunrise">--:--</strong></div><div><small>Sunset</small><strong id="sunset">--:--</strong></div></div><div class="sun-track"><span></span></div><p id="daylight">Daylight information for your location</p></article>
 <article class="detail-card"><div class="detail-title"><span>🌙</span><div><small>Moon phase</small><strong id="moonPhase">Moon details</strong></div></div><div class="moon-visual">🌔</div><div class="sun-times"><div><small>Moonrise</small><strong id="moonrise">--:--</strong></div><div><small>Moonset</small><strong id="moonset">--:--</strong></div></div></article>
